@@ -49,6 +49,79 @@ curl -H "Authorization: Bearer $BINTOCA_TOKEN" \
 
 A missing file returns `404`. If the workspace has never stored a file at `/`, the root path serves a starter page instead.
 
+## List files
+
+Scripts and file browsers can list a prefix without downloading the files. Send `GET` to the reserved path `/.well-known/bintoca/list` on the workspace hostname:
+
+```bash
+curl -H "Authorization: Bearer $BINTOCA_TOKEN" \
+  "$WORKSPACE/.well-known/bintoca/list?prefix=/docs/"
+```
+
+The session needs a **wildcard** `GET` rule that covers the prefix. A rule for one exact path does not allow listing the folder.
+
+### Query parameters
+
+| Parameter | Required | Description |
+|---|---|---|
+| `prefix` | No | Path to list. Defaults to `/` and must end with `/`. A leading slash is optional. |
+| `delimiter` | No | Use `/` to group keys below the prefix into folder prefixes instead of returning every nested object. |
+| `limit` | No | Maximum number of objects to return, from `1` to `1000`. |
+| `cursor` | No | Cursor from a previous response. Returns the next page. |
+| `start_after` | No | Start listing after this key. A leading slash is optional. Ignored when `cursor` is provided. |
+
+### Response
+
+```json
+{
+  "objects": [
+    {
+      "key": "/docs/report.pdf",
+      "size": 4021,
+      "etag": "\"3f1c...\"",
+      "uploaded": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "prefixes": ["/docs/images/"],
+  "cursor": null
+}
+```
+
+- `objects` contains files below the prefix. Keys are workspace-relative and always start with `/`.
+- `size`, `etag`, and `uploaded` are `null` when the storage object does not provide them.
+- `prefixes` contains immediate child folders when `delimiter=/` is used. Each prefix ends with `/`.
+- `cursor` is a string when more results are available. Otherwise it is `null`.
+
+Without a delimiter, every object below the prefix is returned:
+
+```bash
+curl -H "Authorization: Bearer $BINTOCA_TOKEN" \
+  "$WORKSPACE/.well-known/bintoca/list?prefix=/docs/"
+```
+
+With a delimiter, nested keys are grouped into folder prefixes:
+
+```bash
+curl -H "Authorization: Bearer $BINTOCA_TOKEN" \
+  "$WORKSPACE/.well-known/bintoca/list?prefix=/docs/&delimiter=/"
+```
+
+### Pagination
+
+Request a page with `limit`, then pass the returned `cursor` back to fetch the next page:
+
+```bash
+curl -H "Authorization: Bearer $BINTOCA_TOKEN" \
+  "$WORKSPACE/.well-known/bintoca/list?prefix=/docs/&limit=100"
+```
+
+```bash
+curl -H "Authorization: Bearer $BINTOCA_TOKEN" \
+  "$WORKSPACE/.well-known/bintoca/list?prefix=/docs/&cursor=<cursor>"
+```
+
+The endpoint returns `400` when the prefix does not end with `/` or when `limit` is not an integer between `1` and `1000`. Responses use `application/json` and `Cache-Control: no-store`.
+
 ## Upload a text or binary file
 
 Use `PUT` for any file that is not active content:
