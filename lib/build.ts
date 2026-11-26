@@ -16,6 +16,26 @@ fs.mkdirSync(wellKnownDir, { recursive: true })
 fs.copyFileSync('./assets/security.txt', path.join(wellKnownDir, 'security.txt'))
 fs.copyFileSync('./assets/main.css', path.join(outDir, mainCssName.substring(1)))
 fs.copyFileSync('./assets/main.js', path.join(outDir, mainJsName.substring(1)))
+
+function copyDir(source: string, destination: string) {
+    if (!fs.existsSync(source)) {
+        return
+    }
+    fs.mkdirSync(destination, { recursive: true })
+    for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
+        const from = path.join(source, entry.name)
+        const to = path.join(destination, entry.name)
+        if (entry.isDirectory()) {
+            copyDir(from, to)
+        }
+        else {
+            fs.copyFileSync(from, to)
+        }
+    }
+}
+
+copyDir('./assets/blog', path.join(outDir, 'blog', 'assets'))
+
 if (fs.existsSync('./assets/sw.js')) {
     fs.copyFileSync('./assets/sw.js', path.join(outDir, 'sw.js'))
 }
