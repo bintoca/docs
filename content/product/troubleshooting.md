@@ -53,7 +53,7 @@ The session is valid, but no rule allows the request.
 
 ## 415 Unsupported Media Type
 
-`PUT` does not accept active content. Use `PUTX` for HTML, XHTML, SVG, XML, XSLT, and JavaScript media types:
+`PUT` accepts only allowlisted inactive media types. Use `PUTX` for HTML, SVG, XHTML, XML, XSLT, JavaScript, CSS, PDF, unknown media types, or when `Content-Type` is missing:
 
 ```bash
 curl -X POST \
@@ -64,7 +64,7 @@ curl -X POST \
   "https://myapp-yourname.bintoca.io/index.html"
 ```
 
-The permission group needs the `PUTX` method. See [Files and HTTP](files-and-http) for the full list of active media types.
+The permission group needs the `PUTX` method. See [Files and HTTP](files-and-http) for the full `PUT` media type allowlist.
 
 ## 412 Precondition Failed or 304 Not Modified
 

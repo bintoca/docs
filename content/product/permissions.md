@@ -27,7 +27,7 @@ Creating a workspace automatically creates a group named `<workspace> - full acc
 GET, POST, PUT, PUTX, PATCH, DELETE
 ```
 
-`PUTX` is required to upload active content such as HTML, SVG, XHTML, XML, XSLT, or JavaScript. `PUT` handles everything else.
+`PUTX` is required to upload content outside the `PUT` allowlist, such as HTML, SVG, XHTML, XML, XSLT, JavaScript, CSS, PDF, and unknown media types. `PUT` accepts common inactive types such as `text/plain`, JSON, CSV, images, audio, and video.
 
 Use the narrowest rule that works for your session. See [Files and HTTP](files-and-http) for the methods the workspace supports.
 

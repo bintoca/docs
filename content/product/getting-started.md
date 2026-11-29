@@ -79,7 +79,7 @@ On the starter page:
 
 Open `https://<workspace>-<access-point>.bintoca.io/hello.txt` to view the file.
 
-Uploads are subject to the permission groups used to create your session. If the upload is rejected, see [Troubleshooting](troubleshooting).
+Uploads are subject to the permission groups used to create your session. The starter page uses `PUT` for allowlisted inactive media types and `PUTX` for everything else, so the group must allow the method the file needs. If the upload is rejected, see [Troubleshooting](troubleshooting).
 
 ## Next steps
 

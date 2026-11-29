@@ -32,11 +32,11 @@ Create the token from **Sessions** in your access point. See [Sessions](sessions
 |---|---|---|
 | `GET` | Read a file. | Supports conditional requests and byte ranges. |
 | `HEAD` | Read headers without a body. | Allowed whenever `GET` is allowed. |
-| `PUT` | Write a file. | Rejects active content with `415`. No query string. |
+| `PUT` | Write a file with an allowlisted inactive media type. | Rejects other media types with `415`. No query string. |
 | `PUTX` | Write any file, including active content. | Send it as `POST` with `X-HTTP-Method-Override: PUTX`. |
 | `DELETE` | Delete a file. | Returns `204` even if the file does not exist. |
 
-`PUTX` is the upload method for active content. It accepts any content type. Use `PUT` for everything else.
+`PUTX` is the upload method for content outside the `PUT` allowlist. It accepts any content type. Use `PUT` for the inactive types listed below.
 
 `POST` and `PATCH` will be enabled with future product features.
 
@@ -122,9 +122,9 @@ curl -H "Authorization: Bearer $BINTOCA_TOKEN" \
 
 The endpoint returns `400` when the prefix does not end with `/` or when `limit` is not an integer between `1` and `1000`. Responses use `application/json` and `Cache-Control: no-store`.
 
-## Upload a text or binary file
+## Upload an allowlisted inactive file
 
-Use `PUT` for any file that is not active content:
+Use `PUT` for common inactive content:
 
 ```bash
 curl -X PUT \
@@ -138,18 +138,25 @@ A successful write returns `204 No Content`.
 
 The permission group must include the `PUT` method for the destination URL. `PUT` and `PUTX` requests with a query string return `400`.
 
-## Upload active content
+### PUT media type allowlist
 
-`PUT` refuses active content so that ordinary uploads can be allowed without allowing scripts to run from a workspace origin. The active media types are:
+`PUT` accepts only these inactive media types:
 
-- `text/html`
-- `application/xhtml+xml`
-- `image/svg+xml`
-- `application/xml` and `text/xml`
-- `application/xslt+xml` and `text/xsl`
-- `text/javascript`, `application/javascript`, `text/ecmascript`, and `application/ecmascript`
+- `text/plain`
+- `application/json`
+- `text/csv`
+- `application/octet-stream`
+- `image/png`, `image/jpeg`, `image/gif`, and `image/webp`
+- any `audio/*` type, such as `audio/mpeg` or `audio/ogg`
+- any `video/*` type, such as `video/mp4` or `video/webm`
 
-Upload these files with `PUTX`:
+A `Content-Type` header is required. Parameters such as `charset=utf-8` are ignored when matching the base media type.
+
+Everything else requires `PUTX`. This includes `text/html`, `image/svg+xml`, XHTML, XML, XSLT, JavaScript, CSS, PDF, and unrecognized media types.
+
+## Upload active or other content
+
+`PUT` refuses content outside the allowlist so that ordinary uploads can be allowed without allowing scripts or plugins to run from a workspace origin. Upload those files with `PUTX`:
 
 ```bash
 curl -X POST \
@@ -160,7 +167,7 @@ curl -X POST \
   "$WORKSPACE/index.html"
 ```
 
-The permission group must include `PUTX`, not `PUT`. `PUTX` accepts any content type, so the same request works for SVG, XHTML, XML, XSLT, and JavaScript files.
+The permission group must include `PUTX`, not `PUT`. `PUTX` accepts any content type, including HTML, SVG, XHTML, XML, XSLT, JavaScript, CSS, PDF, and types not listed in the allowlist.
 
 ## Delete a file
 
@@ -218,7 +225,7 @@ The format is:
 /.well-known/easy-proxy/<scheme>/<target-workspace-host>/<port>/<path>
 ```
 
-Active content returned through easy proxy — HTML, XHTML, SVG, XML, XSLT, and JavaScript — is served as `text/plain` so remote markup or scripts cannot run in the outer workspace's origin. Writes through an alias apply to the target workspace path and use the target workspace's rules. Use `PUTX` when writing active content through an alias.
+Easy proxy serves allowlisted inactive media types unchanged. It rewrites every other media type — including HTML, XHTML, SVG, XML, XSLT, JavaScript, CSS, PDF, and unknown types — to `text/plain` so remote markup or scripts cannot run in the outer workspace's origin. Writes through an alias apply to the target workspace path and use the target workspace's rules. Use `PUTX` when writing content outside the allowlist through an alias.
 
 ## Status codes
 
@@ -234,7 +241,7 @@ Active content returned through easy proxy — HTML, XHTML, SVG, XML, XSLT, and 
 | `404` | The file or workspace was not found. |
 | `405` | The method is not supported. |
 | `412` | A conditional request failed. |
-| `415` | `PUT` was used with active content. Use `PUTX`. |
+| `415` | `PUT` was used without an allowlisted media type. Use `PUTX`. |
 | `429` | The request was rate limited. Retry later. |
 | `500` | The request could not be completed. |
 
