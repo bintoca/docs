@@ -59,7 +59,7 @@ After signing in, the sidebar contains:
 - **Workspaces** — create and delete workspaces.
 - **Permissions** — create permission groups and rules.
 - **Shared Access** — share your workspaces with another access point.
-- **Sessions** — create and revoke browser sessions and bearer tokens.
+- **Sessions** — view and revoke browser sessions and bearer tokens.
 - **My Account** — view the profile details for the signed-in user.
 - **Feedback** — send a message to the bintoca team.
 

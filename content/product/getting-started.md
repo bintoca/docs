@@ -63,8 +63,9 @@ Creating a workspace also creates a permission group named `<workspace> - full a
 
 ## 4. Create a session
 
-1. Select session properties, name, start url, expiration, permission groups
-2. Select **Create session**.
+1. On **Home**, find the **Create a session** section.
+2. Select the quick-start button for your `<workspace> - full access` group. It opens the workspace in a new tab.
+3. For a bearer token or custom settings, expand **Advanced session options** instead, choose the session type, permission groups, start URL, and expiration, then select **Create session**.
 
 A new workspace opens with a starter page that explains how to upload files. You can replace it like any other file.
 

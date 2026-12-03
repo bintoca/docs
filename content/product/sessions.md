@@ -12,22 +12,32 @@ A session proves who is making a request and which permission groups apply. bint
 
 ## Create a session
 
-1. Sign in to your access point.
-2. Open **Sessions**, or select **Home** and use the session form there.
+Start a browser session from **Home**:
+
+1. Sign in to your access point and open **Home**.
+2. Under **Create a session**, select the button for a permission group. Each group that has a start URL or a rule that allows `GET` appears here with the URL it will open.
+3. The browser session opens in a new tab with the default 8-hour expiration.
+
+Quick-start sessions always use the selected group and its start URL. Permission groups without a start URL or `GET` rule do not appear as quick-start buttons.
+
+For a bearer token or custom settings:
+
+1. Sign in to your access point and open **Home**.
+2. Expand **Advanced session options**.
 3. Choose **Browser** or **Bearer token**.
 4. Optionally enter a session name, such as `deploy script`.
 5. Select one or more permission groups.
-6. If the form offers a **Start URL**, choose one from the selected group.
+6. For a browser session, choose a **Start URL** from the selected groups. The first available URL is selected automatically.
 7. Set an expiration between 1 minute and 365 days.
 8. Select **Create session**.
 
-The default expiration is 8 hours.
+The default expiration is 8 hours. A browser session opens the selected start URL in a new tab. A bearer token is shown once, immediately after creation.
 
 A session records the rules from the groups you select at creation time. If you change a group's rules later, revoke the old session and create a new session to use the new rules.
 
 ## Browser sessions
 
-A browser session sets a secure, HTTP-only cookie and opens the selected start URL. Use **Create session** from **Home** when you want to open a workspace directly.
+A browser session sets a secure, HTTP-only cookie and opens the selected start URL in a new tab. Use a quick-start button on **Home** to open a workspace with one click, or expand **Advanced session options** to choose the permission groups, name, start URL, and expiration.
 
 ## Bearer tokens
 
