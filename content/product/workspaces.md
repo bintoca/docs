@@ -29,6 +29,14 @@ The workspace name:
 
 ## Create a workspace
 
+New access points start with a `main` workspace that is created during signup:
+
+```
+https://main-<access-point>.bintoca.io
+```
+
+To create another workspace:
+
 1. Sign in to your access point.
 2. Open **Workspaces**.
 3. Enter a workspace name.
@@ -36,7 +44,7 @@ The workspace name:
 
 Creating a workspace also:
 
-- creates a permission group named `<workspace> - full access`;
+- creates a permission group named `<workspace>-<access-point> - Full Access`;
 - adds you as a member of that group; and
 - grants that group full access to the workspace.
 
@@ -68,9 +76,9 @@ A workspace cannot be deleted while a permission group rule refers to it or whil
 
 | Limit | Value |
 |---|---|
-| Workspaces per access point | 10 |
+| Workspaces per access point | 2 on Free, 10 on Pro |
 | Workspace name length | 1 to 20 characters |
 | Workspace name characters | `a-z`, `0-9` |
 | Access | Requires a session or bearer token |
 
-For the HTTP methods and headers a workspace supports, see [Files and HTTP](files-and-http).
+See [Billing](access-points#billing) for plan details. For the HTTP methods and headers a workspace supports, see [Files and HTTP](files-and-http).

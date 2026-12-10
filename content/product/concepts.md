@@ -31,7 +31,7 @@ A workspace can contain HTML, CSS, JavaScript, images, documents, and other file
 
 A **permission group** is a named collection of rules. You assign groups to sessions, and you can share groups with other access points.
 
-- A new workspace automatically gets a group named `<workspace> - full access`.
+- A new workspace automatically gets a group named `<workspace>-<access-point> - Full Access`.
 - A session can use one or more groups. The rules from the selected groups are combined.
 
 ## Rule

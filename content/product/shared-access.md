@@ -62,6 +62,17 @@ To stop sharing your workspaces with an access point:
 
 You can also remove the access point from each permission group's **Shared with** list. Existing sessions created by the other access point may continue until they expire or are revoked; revoke sessions if you need to stop access immediately.
 
+## Limits
+
+| Plan | Inbound shared access points |
+|---|---|
+| Free | 2 |
+| Pro | 10 |
+
+Only access points you share your workspaces with (inbound sharing) count toward the limit. Access points that share their workspaces with you do not.
+
+When the limit is reached, stop sharing with another access point or upgrade your plan. See [Billing](access-points#billing).
+
 ## Troubleshooting
 
 - **The other access point cannot open your workspace.** Confirm you shared a group with it and that the group has a rule for that workspace and method.

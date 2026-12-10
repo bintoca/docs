@@ -37,6 +37,14 @@ Choose the name carefully. It is part of the address you share with other people
 4. Enter the 6-digit code from the email.
 5. Select **Verify email**.
 
+Signup also creates your first workspace, `main`, and a permission group for it. The workspace is available at:
+
+```
+https://main-<access-point>.bintoca.io
+```
+
+The group is named `main-<access-point> - Full Access`.
+
 If the name or email is already in use, signup reports the problem instead of creating the access point.
 
 ## Sign in
@@ -77,6 +85,22 @@ The account page shows the signed-in user's details:
 The account page also contains the controls for deleting the access point.
 
 Multi-factor authentication and passkeys are not available yet. If you need to change the email address associated with an access point, contact support.
+
+## Billing
+
+Billing is per access point. You can view your plan and change it from **Billing** in the access point sidebar.
+
+| | Free | Pro |
+|---|---|---|
+| Price | $0 | $9/month |
+| Workspaces | 2 | 10 |
+| Storage | 2 GB | 100 GB |
+| Inbound shared access points | 2 | 10 |
+| Requests | 20,000 | 1,000,000 |
+
+The Pro plan is billed monthly through Stripe. Use **Manage billing** to open the Stripe Customer Portal, where you can update your payment method, view invoices, and cancel your subscription.
+
+Downgrading may require deleting workspaces or stopping some sharing first. See [Workspaces](workspaces) and [Shared access](shared-access) for those limits.
 
 ## Delete an access point
 

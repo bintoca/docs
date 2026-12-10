@@ -39,7 +39,15 @@ Save that URL. It is how you sign in and manage your workspaces.
 
 If you lost the access point URL, open [bintoca.com/login](https://bintoca.com/login) and enter your email address. We will email links for the access points registered with that address.
 
-## 3. Create your first workspace
+## 3. Your first workspace
+
+Completing signup creates your first workspace, `main`. It is available at:
+
+```
+https://main-<yourname>.bintoca.io
+```
+
+To create another workspace:
 
 1. In the access point, open **Workspaces**.
 2. Enter a workspace name.
@@ -47,7 +55,7 @@ If you lost the access point URL, open [bintoca.com/login](https://bintoca.com/l
    - Hyphens, spaces, and other characters are not allowed.
 3. Select **Create workspace**.
 
-Your new workspace is available at:
+A new workspace is available at:
 
 ```
 https://<workspace>-<access-point>.bintoca.io
@@ -59,12 +67,12 @@ For example, a workspace named `myapp` under an access point named `yourname` is
 https://myapp-yourname.bintoca.io
 ```
 
-Creating a workspace also creates a permission group named `<workspace> - full access` and gives you membership in it.
+Creating a workspace also creates a permission group named `<workspace>-<access-point> - Full Access` and gives you membership in it.
 
 ## 4. Create a session
 
 1. On **Home**, find the **Create a session** section.
-2. Select the quick-start button for your `<workspace> - full access` group. It opens the workspace in a new tab.
+2. Select the quick-start button for your `<workspace>-<access-point> - Full Access` group. It opens the workspace in a new tab.
 3. For a bearer token or custom settings, expand **Advanced session options** instead, choose the session type, permission groups, start URL, and expiration, then select **Create session**.
 
 A new workspace opens with a starter page that explains how to upload files. You can replace it like any other file.

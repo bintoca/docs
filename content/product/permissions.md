@@ -21,7 +21,7 @@ The workspace selector already includes the trailing `/` in the workspace URL. E
 
 ## The full access group
 
-Creating a workspace automatically creates a group named `<workspace> - full access`. It gives the owner access to the whole workspace with these methods:
+Creating a workspace automatically creates a group named `<workspace>-<access-point> - Full Access`. It gives the owner access to the whole workspace with these methods:
 
 ```
 GET, POST, PUT, PUTX, PATCH, DELETE
