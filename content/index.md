@@ -3,7 +3,7 @@ title = "bintoca docs"
 linkText = "Docs"
 +++
 
-# Categories
+# Index
 
 - [Product](product)
 - [Blog](blog)
