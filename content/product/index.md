@@ -37,6 +37,6 @@ These guides describe the current beta. Features and limits may change.
 - Examples use `myapp` as the workspace name and `yourname` as the access point name.
 - Commands assume you already have a session cookie or bearer token with permission for the workspace.
 
-## Feedback
+## Support
 
-Use **Feedback** in your access point sidebar to tell us what is unclear or missing. Do not include passwords or other secrets in feedback.
+Use **Support** in your access point sidebar to tell us what is unclear or missing. Do not include passwords or other secrets in your message.

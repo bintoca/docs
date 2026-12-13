@@ -89,11 +89,11 @@ A workspace cannot be deleted while a permission group rule refers to it or whil
 
 ## I cannot delete my access point
 
-The **Delete access point** button on **My Account** stays disabled while the access point owns any workspace.
+The **Delete access point** button on **Profile** stays disabled while the access point owns any workspace.
 
 1. Open **Workspaces**.
 2. Delete every workspace. If a workspace cannot be deleted, clear its permission-group rules and revoke the listed sessions first. See [I cannot delete a workspace](#i-cannot-delete-a-workspace).
-3. Open **My Account**.
+3. Open **Profile**.
 4. Select **Delete access point**, type `DELETE`, and confirm.
 
 ## The workspace or access point name is rejected
@@ -115,7 +115,7 @@ Names cannot be changed after creation. Create a new access point or workspace w
 
 ## I still need help
 
-Use **Feedback** in your access point sidebar. Include:
+Use **Support** in your access point sidebar. Include:
 
 - the workspace URL;
 - the method and path you requested;

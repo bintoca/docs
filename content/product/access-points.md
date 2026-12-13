@@ -68,21 +68,21 @@ After signing in, the sidebar contains:
 - **Permissions** — create permission groups and rules.
 - **Shared Access** — share your workspaces with another access point.
 - **Sessions** — view and revoke browser sessions and bearer tokens.
-- **My Account** — view the profile details for the signed-in user.
-- **Feedback** — send a message to the bintoca team.
+- **Profile** — view the profile details for the signed-in user.
+- **Support** — send a message to the bintoca team.
 
 Use **Sign out** at the bottom of the sidebar when you are finished, especially on a shared computer.
 
-## My Account
+## Profile
 
-The account page shows the signed-in user's details:
+The profile page shows the signed-in user's details:
 
 - name, username, and email address;
 - the access point name;
 - whether the account is active; and
 - when the account was created.
 
-The account page also contains the controls for deleting the access point.
+The profile page also contains the controls for deleting the access point.
 
 Multi-factor authentication and passkeys are not available yet. If you need to change the email address associated with an access point, contact support.
 
@@ -107,10 +107,10 @@ Downgrading may require deleting workspaces or stopping some sharing first. See 
 Deleting an access point permanently removes the account and its settings. It cannot be undone.
 
 1. Delete every workspace first. The **Delete access point** button stays disabled while the access point owns a workspace. See [Delete a workspace](workspaces#delete-a-workspace).
-2. Open **My Account**.
+2. Open **Profile**.
 3. Select **Delete access point**.
 4. Type `DELETE` and confirm.
 
-## Feedback
+## Support
 
-Use **Feedback** in the sidebar to report confusing documentation, request a feature, or describe a problem. Do not include passwords, bearer tokens, or other secrets in feedback.
+Use **Support** in the sidebar to report confusing documentation, request a feature, or describe a problem. Do not include passwords, bearer tokens, or other secrets in your message.
