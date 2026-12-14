@@ -7,6 +7,8 @@ linkText = "Support"
 
 Use **Support** in the access point sidebar to report confusing documentation, request a feature, or describe a problem.
 
+The Support page also includes hands-on tutorials for creating a workspace, starting a session, and building a permission group.
+
 Include:
 
 - the workspace URL;

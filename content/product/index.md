@@ -31,7 +31,7 @@ These guides describe the current beta. Features and limits may change.
 ## Help
 
 - [Troubleshooting](/product/troubleshooting) — common errors and how to fix them.
-- [Support](/product/support) — report a problem or request a feature.
+- [Support](/product/support) — tutorials, problem reports, and feature requests.
 
 ## Conventions
 
