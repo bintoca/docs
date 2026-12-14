@@ -10,9 +10,18 @@ linkText = "Troubleshooting"
 - Confirm you opened your access point URL, not the workspace URL.
 - Use the email address registered with the access point.
 - Select **Resend code** if the code did not arrive. Check spam and other mail filters.
+- If you use a passkey, try the email code instead. See [Passkeys](profile#passkeys).
 - If you lost the access point URL, open [bintoca.com/login](https://bintoca.com/login) and request your access links by email.
 
 Sign-in codes are single-use and expire. Request a new code if the old one has expired.
+
+## My passkey does not work
+
+- Select **Email me a sign-in code** instead.
+- Confirm you opened your access point URL, not a workspace URL.
+- Open [Profile](profile#passkeys) and confirm the passkey is still listed. If it was removed, add it again.
+- Try a browser or device where the passkey is available.
+- If the passkey still fails, remove it and add it again.
 
 ## The workspace redirects me to sign in repeatedly
 
@@ -89,11 +98,11 @@ A workspace cannot be deleted while a permission group rule refers to it or whil
 
 ## I cannot delete my access point
 
-The **Delete access point** button on **Profile** stays disabled while the access point owns any workspace.
+The **Delete access point** button on [Profile](profile) stays disabled while the access point owns any workspace.
 
 1. Open **Workspaces**.
 2. Delete every workspace. If a workspace cannot be deleted, clear its permission-group rules and revoke the listed sessions first. See [I cannot delete a workspace](#i-cannot-delete-a-workspace).
-3. Open **Profile**.
+3. Open [Profile](profile).
 4. Select **Delete access point**, type `DELETE`, and confirm.
 
 ## The workspace or access point name is rejected
@@ -115,7 +124,7 @@ Names cannot be changed after creation. Create a new access point or workspace w
 
 ## I still need help
 
-Use **Support** in your access point sidebar. Include:
+Open [Support](support) from your access point sidebar. Include:
 
 - the workspace URL;
 - the method and path you requested;

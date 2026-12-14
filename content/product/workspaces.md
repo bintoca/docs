@@ -81,4 +81,4 @@ A workspace cannot be deleted while a permission group rule refers to it or whil
 | Workspace name characters | `a-z`, `0-9` |
 | Access | Requires a session or bearer token |
 
-See [Billing](access-points#billing) for plan details. For the HTTP methods and headers a workspace supports, see [Files and HTTP](files-and-http).
+See [Billing](billing) for plan details. For the HTTP methods and headers a workspace supports, see [Files and HTTP](files-and-http).

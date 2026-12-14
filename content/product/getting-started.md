@@ -34,8 +34,10 @@ Save that URL. It is how you sign in and manage your workspaces.
 ## 2. Sign in
 
 1. Open your access point URL.
-2. Select **Email me a sign-in code**.
-3. Enter the 6-digit code from the email.
+2. Select **Email me a sign-in code**, or select **Sign in with a passkey** if you have registered one.
+3. Enter the code from the email, or confirm the passkey prompt.
+
+Passkeys are optional. After you sign in, open [Profile](profile#passkeys) to add one.
 
 If you lost the access point URL, open [bintoca.com/login](https://bintoca.com/login) and enter your email address. We will email links for the access points registered with that address.
 

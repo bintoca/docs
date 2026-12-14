@@ -71,7 +71,7 @@ You can also remove the access point from each permission group's **Shared with*
 
 Only access points you share your workspaces with (inbound sharing) count toward the limit. Access points that share their workspaces with you do not.
 
-When the limit is reached, stop sharing with another access point or upgrade your plan. See [Billing](access-points#billing).
+When the limit is reached, stop sharing with another access point or upgrade your plan. See [Billing](billing).
 
 ## Troubleshooting
 

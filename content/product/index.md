@@ -16,8 +16,9 @@ These guides describe the current beta. Features and limits may change.
 
 ## Manage your account
 
-- [Access points](/product/access-points) — names, URLs, sign-in, account settings, and deletion.
-- [Billing](/product/access-points#billing) — plans, limits, and subscription management.
+- [Access points](/product/access-points) — names, URLs, sign-in, and deletion.
+- [Profile](/product/profile) — account details, passkeys, settings, and access point deletion.
+- [Billing](/product/billing) — plans, limits, and subscription management.
 - [Workspaces](/product/workspaces) — create, open, and delete workspaces.
 - [Permissions](/product/permissions) — permission groups, rules, and linked rules.
 - [Shared access](/product/shared-access) — let another access point use your workspaces.
@@ -30,13 +31,10 @@ These guides describe the current beta. Features and limits may change.
 ## Help
 
 - [Troubleshooting](/product/troubleshooting) — common errors and how to fix them.
+- [Support](/product/support) — report a problem or request a feature.
 
 ## Conventions
 
 - A workspace URL looks like `https://<workspace>-<access-point>.bintoca.io`.
 - Examples use `myapp` as the workspace name and `yourname` as the access point name.
 - Commands assume you already have a session cookie or bearer token with permission for the workspace.
-
-## Support
-
-Use **Support** in your access point sidebar to tell us what is unclear or missing. Do not include passwords or other secrets in your message.

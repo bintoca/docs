@@ -15,7 +15,7 @@ An **access point** is your account and identity on bintoca. Its name forms a un
 https://bintoca.com/access/<access-point>
 ```
 
-You sign in to your access point with a code sent to its registered email address. From the access point you manage workspaces, permission groups, sharing, and sessions.
+You sign in to your access point with a code sent to its registered email address or with a registered passkey. From the access point you manage workspaces, permission groups, sharing, and sessions.
 
 ## Workspace
 

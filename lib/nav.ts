@@ -15,6 +15,8 @@ export const productNav: NavGroup[] = [
         title: 'Manage',
         items: [
             { title: 'Access points', path: '/product/access-points' },
+            { title: 'Profile', path: '/product/profile' },
+            { title: 'Billing', path: '/product/billing' },
             { title: 'Workspaces', path: '/product/workspaces' },
             { title: 'Permissions', path: '/product/permissions' },
             { title: 'Shared access', path: '/product/shared-access' },
@@ -31,6 +33,7 @@ export const productNav: NavGroup[] = [
         title: 'Help',
         items: [
             { title: 'Troubleshooting', path: '/product/troubleshooting' },
+            { title: 'Support', path: '/product/support' },
         ],
     },
 ]
