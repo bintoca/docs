@@ -72,6 +72,8 @@ Open **Workspaces** and select **Settings** next to a workspace to manage its pa
 
 Path routes proxy a path prefix on the workspace to an external URL. Open a workspace's settings page and use **Path routes** to add, edit, or delete routes.
 
+The Free plan allows 2 path routes per workspace and the Pro plan allows 10. When a workspace reaches its limit, **New route** is disabled and saving a new route is rejected. Existing routes can still be edited or deleted, and routes kept after a downgrade continue to work.
+
 Each route has a path such as `/docs` and one of two types:
 
 - **External URL** — requests under the path are proxied to a fixed absolute external URL. The remaining path after the route prefix and the original query string are appended to the target.
@@ -111,6 +113,7 @@ A workspace cannot be deleted while it has path routes, while a permission group
 | Limit | Value |
 |---|---|
 | Workspaces per access point | 2 on Free, 10 on Pro |
+| Path routes per workspace | 2 on Free, 10 on Pro |
 | Workspace name length | 1 to 20 characters |
 | Workspace name characters | `a-z`, `0-9` |
 | Access | Requires a session or bearer token |
