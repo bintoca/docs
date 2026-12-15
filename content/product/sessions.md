@@ -33,7 +33,7 @@ For a bearer token or custom settings:
 
 The default expiration is 8 hours. A browser session opens the selected start URL in a new tab. A bearer token is shown once, immediately after creation.
 
-A session records the rules from the groups you select at creation time. If you change a group's rules later, revoke the old session and create a new session to use the new rules.
+A session records the rules from the groups you select at creation time and the workspace path routes that apply to those rules. If you change a group's rules or a workspace route later, revoke the old session and create a new session to use the changes. Updating or deleting a route shows a dialog for revoking active sessions that still use that route.
 
 ## Browser sessions
 

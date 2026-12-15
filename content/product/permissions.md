@@ -114,4 +114,4 @@ The other access point can then use that group, but only for the workspaces and 
 
 Open the group and select **Delete permission group**. Deleting a group cannot be undone. Sessions that used it should be revoked manually.
 
-If a workspace cannot be deleted because a group refers to it, remove the rule from the group first. See [Workspaces](workspaces).
+If a workspace cannot be deleted because a group refers to it, remove the rule from the group first. Delete any workspace path routes in workspace settings as well. See [Workspaces](workspaces).

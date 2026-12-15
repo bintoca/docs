@@ -38,7 +38,7 @@ Create the token from **Sessions** in your access point. See [Sessions](sessions
 
 `PUTX` is the upload method for content outside the `PUT` allowlist. It accepts any content type. Use `PUT` for the inactive types listed below.
 
-`POST` and `PATCH` will be enabled with future product features.
+`POST` and `PATCH` are not file storage methods, but workspace path routes can proxy requests using those methods to external URLs.
 
 ## Read a file
 
@@ -227,6 +227,28 @@ The format is:
 
 Easy proxy serves allowlisted inactive media types unchanged. It rewrites every other media type — including HTML, XHTML, SVG, XML, XSLT, JavaScript, CSS, PDF, and unknown types — to `text/plain` so remote markup or scripts cannot run in the outer workspace's origin. Writes through an alias apply to the target workspace path and use the target workspace's rules. Use `PUTX` when writing content outside the allowlist through an alias.
 
+## Path routes
+
+Workspace path routes proxy a path prefix to an external URL or to the easy-proxy address format. Configure routes from **Workspaces** → **Settings** in your access point. See [Workspaces](workspaces#path-routes).
+
+An external route at `/docs` targeting `https://docs.example.com/base` proxies:
+
+```text
+https://myapp-yourname.bintoca.io/docs/page
+```
+
+to `https://docs.example.com/base/page`.
+
+An easy-proxy route at `/docs` instead takes the destination from the request path:
+
+```text
+https://myapp-yourname.bintoca.io/docs/https/example.com/443/page
+```
+
+This is proxied to `https://example.com:443/page` through the fetch proxy. The request still needs a session rule that covers the outer workspace path and method.
+
+Path routes rewrite active upstream content to `text/plain` and strip upstream `Set-Cookie` and hop-by-hop headers. External routes can send a configured bearer token upstream as `Authorization: Bearer …`; easy-proxy routes cannot have a bearer token. Route changes are copied to new sessions, and updating or deleting a route can prompt you to revoke active sessions that still use the old route.
+
 ## Status codes
 
 | Status | Meaning |
@@ -244,5 +266,6 @@ Easy proxy serves allowlisted inactive media types unchanged. It rewrites every 
 | `415` | `PUT` was used without an allowlisted media type. Use `PUTX`. |
 | `429` | The request was rate limited. Retry later. |
 | `500` | The request could not be completed. |
+| `502` | A workspace path route could not reach its upstream target. |
 
 For fixes, see [Troubleshooting](troubleshooting).

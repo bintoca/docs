@@ -19,7 +19,7 @@ These guides describe the current beta. Features and limits may change.
 - [Access points](/product/access-points) — names, URLs, sign-in, and deletion.
 - [Profile](/product/profile) — account details, passkeys, settings, and access point deletion.
 - [Billing](/product/billing) — plans, limits, and subscription management.
-- [Workspaces](/product/workspaces) — create, open, and delete workspaces.
+- [Workspaces](/product/workspaces) — create, open, configure path routes, and delete workspaces.
 - [Permissions](/product/permissions) — permission groups, rules, and linked rules.
 - [Shared access](/product/shared-access) — let another access point use your workspaces.
 - [Sessions](/product/sessions) — browser sessions and bearer tokens.

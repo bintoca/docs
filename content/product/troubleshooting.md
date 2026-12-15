@@ -88,20 +88,21 @@ The session or endpoint is rate limited. Wait for the delay in the `Retry-After`
 
 ## I cannot delete a workspace
 
-A workspace cannot be deleted while a permission group rule refers to it or while an active session includes a rule for it. The error lists the groups and sessions that use it.
+A workspace cannot be deleted while it has path routes, while a permission group rule refers to it, or while an active session includes a rule for it. The error lists the routes, groups, and sessions that use it.
 
-1. Open **Permissions**.
-2. Edit each listed group.
-3. Remove or change the rule that targets the workspace.
-4. Open **Sessions** and revoke each listed session.
-5. Delete the workspace again.
+1. Open **Workspaces**, select **Settings** next to the workspace, and delete each path route.
+2. Open **Permissions**.
+3. Edit each listed group.
+4. Remove or change the rule that targets the workspace.
+5. Open **Sessions** and revoke each listed session.
+6. Open workspace settings and delete the workspace again.
 
 ## I cannot delete my access point
 
 The **Delete access point** button on [Profile](profile) stays disabled while the access point owns any workspace.
 
 1. Open **Workspaces**.
-2. Delete every workspace. If a workspace cannot be deleted, clear its permission-group rules and revoke the listed sessions first. See [I cannot delete a workspace](#i-cannot-delete-a-workspace).
+2. Delete every workspace. If a workspace cannot be deleted, delete its routes, clear its permission-group rules, and revoke the listed sessions first. See [I cannot delete a workspace](#i-cannot-delete-a-workspace).
 3. Open [Profile](profile).
 4. Select **Delete access point**, type `DELETE`, and confirm.
 

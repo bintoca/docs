@@ -67,7 +67,7 @@ There is no password to manage. Anyone with access to the registered email addre
 After signing in, the sidebar contains:
 
 - **Home** — create your first workspace or start a session.
-- **Workspaces** — create and delete workspaces. See [Workspaces](workspaces).
+- **Workspaces** — create workspaces and open workspace settings to manage path routes or delete a workspace. See [Workspaces](workspaces).
 - **Permissions** — create permission groups and rules. See [Permissions](permissions).
 - **Shared Access** — share your workspaces with another access point. See [Shared access](shared-access).
 - **Sessions** — view and revoke browser sessions and bearer tokens. See [Sessions](sessions).

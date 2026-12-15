@@ -25,7 +25,7 @@ A **workspace** is a private web space that serves files from storage. Every wor
 https://<workspace>-<access-point>.bintoca.io
 ```
 
-A workspace can contain HTML, CSS, JavaScript, images, documents, and other files. Access to every request is checked against a session and its permission groups.
+A workspace can contain HTML, CSS, JavaScript, images, documents, and other files. It can also proxy path prefixes to external URLs through path routes. Access to every request is checked against a session and its permission groups.
 
 ## Permission group
 
@@ -53,7 +53,7 @@ A **session** is how a request proves who it is and what it may do.
 - A **browser session** is stored in a secure cookie and is used when you open a workspace in a browser.
 - A **bearer token** is a value you send in the `Authorization` header from a script or API client.
 
-A session records the permission groups selected when it was created. If you change a group's rules, create a new session to use the updated rules.
+A session records the permission groups and workspace path routes selected when it was created. If you change a group's rules or a route, create a new session to use the updated configuration.
 
 ## Shared access
 

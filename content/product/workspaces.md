@@ -64,13 +64,47 @@ A new workspace has no stored files at `/`. Until you upload a file to `/`, the 
 
 The starter page is a convenience, not a template. It is not stored in your workspace and disappears once you upload your own file.
 
+## Workspace settings
+
+Open **Workspaces** and select **Settings** next to a workspace to manage its path routes and delete it. The heading shows the workspace hostname.
+
+## Path routes
+
+Path routes proxy a path prefix on the workspace to an external URL. Open a workspace's settings page and use **Path routes** to add, edit, or delete routes.
+
+Each route has a path such as `/docs` and one of two types:
+
+- **External URL** — requests under the path are proxied to a fixed absolute external URL. The remaining path after the route prefix and the original query string are appended to the target.
+- **Easy proxy** — the route has no target URL. Requests use the easy-proxy format under the route path, for example `/docs/https/example.com/443/page`, and are proxied to that destination.
+
+Route requests are authorized against the outer workspace path and method first. Routes support `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, and `DELETE`.
+
+Upstream HTML and other active content is served as `text/plain` so it cannot run in the workspace origin. Upstream `Set-Cookie` and hop-by-hop headers are stripped. External targets must use `http` or `https`, without credentials, query strings, fragments, or bintoca hosts.
+
+### Bearer tokens
+
+An external route can optionally send a secret bearer token to its target:
+
+- Select **Add bearer token** or **Update bearer token** in the route dialog to enter a token.
+- The token is stored encrypted and is sent upstream as `Authorization: Bearer …`.
+- Route lists only show a **Bearer token** badge.
+- Select **Clear bearer token** to remove it when saving the route.
+- Easy-proxy routes cannot have a bearer token.
+
+### Routes and sessions
+
+Applicable routes are copied onto a session when the session is created. Route changes therefore apply to new sessions; existing sessions keep their route snapshot until they expire or are revoked.
+
+When a route is updated or deleted, active sessions that were created with that route are checked. If any still use the old route, a dialog lists them and lets you **Keep sessions** or **Revoke all** of them.
+
 ## Delete a workspace
 
 1. Open **Workspaces**.
-2. Select **Delete** next to the workspace.
-3. Type `DELETE` to confirm.
+2. Select **Settings** next to the workspace.
+3. Select **Delete workspace**.
+4. Type `DELETE` to confirm.
 
-A workspace cannot be deleted while a permission group rule refers to it or while an active session includes a rule for it. 
+A workspace cannot be deleted while it has path routes, while a permission group rule refers to it, or while an active session includes a rule for it. Delete its routes first in workspace settings.
 
 ## Limits
 
