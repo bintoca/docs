@@ -29,7 +29,7 @@ Passkeys are managed by the access point owner. The owner is the user with the a
 
 1. Sign in to your access point and open **Profile**.
 2. Select **Add a passkey**.
-3. Follow the browser or device prompt. You may be asked to confirm with your screen lock, fingerprint, face, or security key.
+3. Follow the browser or device prompt. You may be asked to confirm with your screen lock, fingerprint, face, or security key. The browser or password manager shows the passkey under the access point name.
 4. The passkey is added with a default name. Select **Rename** to give it a recognizable label, such as `Laptop`.
 
 You can register more than one passkey, for example one for each device. Add a new passkey before you lose access to an old device.
