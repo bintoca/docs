@@ -35,6 +35,7 @@ function copyDir(source: string, destination: string) {
 }
 
 copyDir('./assets/blog', path.join(outDir, 'blog', 'assets'))
+copyDir('./assets/dbuf', path.join(outDir, 'dbuf'))
 
 if (fs.existsSync('./assets/sw.js')) {
     fs.copyFileSync('./assets/sw.js', path.join(outDir, 'sw.js'))
